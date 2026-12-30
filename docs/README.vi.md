@@ -25,7 +25,7 @@
   <a href="https://open-design.ai/motion/"><img src="readme/badges/website.svg" alt="Trang web OpenMotion" /></a>
   <a href="https://go.open-design.ai/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=openmotion&amp;utm_content=readme_vi"><img src="readme/badges/opendesign-go.svg" alt="Các gói mô hình OpenDesign Go" /></a>
   <a href="https://discord.com/invite/M7NnHS9gNa"><img src="readme/badges/discord.svg" alt="Tham gia Discord của OpenMotion" /></a>
-  <a href="https://applink.feishu.cn/client/chat/chatter/add_by_link?link_token=693u7bdb-f9f2-42b3-8622-03c0ce94e9c2"><img src="readme/badges/feishu.svg" alt="Tham gia nhóm Feishu của OpenMotion" /></a>
+  <a href="https://applink.feishu.cn/client/chat/chatter/add_by_link?link_token=b6cs46dc-acb2-48ed-941d-c45642ead841"><img src="readme/badges/feishu.svg" alt="Tham gia nhóm Feishu của OpenMotion" /></a>
   <a href="https://x.com/OpenDesignHQ"><img src="readme/badges/x-opendesignhq.svg" alt="OpenDesign trên X (@OpenDesignHQ)" /></a>
   <a href="https://x.com/OpenDesignDevs"><img src="readme/badges/x-opendesigndevs.svg" alt="Đội ngũ phát triển OpenDesign trên X (@OpenDesignDevs)" /></a>
   <a href="https://www.youtube.com/channel/UChtshixMhvtgBWzoD9R_Qfg"><img src="readme/badges/youtube.svg" alt="OpenDesign trên YouTube" /></a>
@@ -71,7 +71,7 @@ Dùng OpenMotion Studio trong một ứng dụng desktop gốc ưu tiên cloud (
 
 **[Tải từ GitHub Releases (`desktop-v*`) →](https://github.com/nexu-io/openmotion/releases)**
 
-Các bản desktop ổn định được phát hành dưới các thẻ `desktop-v<version>` độc lập cùng `SHA256SUMS.txt` (tách khỏi các bản npm `v*`). Muốn chạy hoặc đóng gói vỏ desktop từ mã nguồn? Xem [desktop/](../desktop/).
+Các bản desktop ổn định được phát hành dưới các thẻ `desktop-v<version>` độc lập cùng `SHA256SUMS.txt` (tách khỏi các bản npm `v*`).
 
 <a id="快速开始"></a> <a id="quick-start"></a>
 
@@ -91,25 +91,25 @@ Cài đặt Skill chính bằng [Skills CLI](https://github.com/vercel-labs/skil
 npx skills add nexu-io/openmotion --skill openmotion
 ```
 
-Sau đó hãy yêu cầu agent của bạn: **Dùng OpenMotion để kết nối Cloud MCP, rồi giúp tôi làm một video.** Skill kết nối thẳng tới điểm cuối Streamable HTTP `/mcp` được lưu trữ sẵn qua OAuth 2.1 mà không cài đặt môi trường chạy cục bộ, và tái sử dụng kết nối đang hoạt động hiện có. Việc cài đặt Skill đơn thuần chỉ sao chép các hướng dẫn; nó chưa kết nối MCP.
+Sau đó hãy yêu cầu agent của bạn: **Dùng OpenMotion để cài đặt và kết nối Studio cùng MCP cục bộ, rồi giúp tôi làm một video.** Skill hoàn tất thiết lập từ mã nguồn bên dưới khi cần và tái sử dụng không gian làm việc hiện có. Việc cài đặt Skill đơn thuần chỉ sao chép các hướng dẫn; nó chưa cài Studio hay kết nối MCP.
 
-Sao chép chỉ dẫn này vào agent của bạn để kết nối OpenMotion Cloud MCP:
+Sao chép chỉ dẫn này vào agent cục bộ của bạn để thiết lập OpenMotion từ mã nguồn:
 
 ```text
-Read https://github.com/nexu-io/openmotion/blob/main/docs/install.md and follow the instructions to connect OpenMotion in the current agent.
+Read https://github.com/nexu-io/openmotion/blob/main/docs/install.md and follow the instructions to install and connect OpenMotion in the current agent.
 ```
 
-Sau khi ủy quyền OAuth, agent mở thư viện mẫu trên cloud và hiển thị phần chào mừng đã bản địa hóa, tiếp theo là ba thẻ xem trước dự án được tuyển chọn qua một MCP App gốc, tài liệu HTML khép kín, thẻ DSH hoặc phương án dự phòng dạng văn bản. Mỗi lần chào mừng lấy mẫu ba mục khác nhau từ nhóm bốn mục được tuyển chọn mà không chờ MCP gốc tải lại công cụ hay tải các bộ phim tham chiếu từ xa cho bản xem trước nội tuyến. Hãy xem trước một thẻ, chọn **Recreate template**, rồi gửi bản tóm tắt yêu cầu của bạn để bắt đầu sáng tạo. [Hướng dẫn kết nối Cloud MCP](install.md) · [Quy tắc trả lời khi chào mừng](install.md#installation-success-reply)
+Sau khi thiết lập, agent mở thư viện mẫu cục bộ và hiển thị phần chào mừng, tiếp theo là ba thẻ xem trước dự án trong một tài liệu HTML khép kín. Mỗi lần cài đặt lấy mẫu ba mục khác nhau từ nhóm bốn mục được tuyển chọn. Các bản xem trước im lặng đầy đủ và poster được đóng gói sẵn, nên phần hiển thị này không chờ MCP gốc tải lại hay tải các bộ phim tham chiếu từ xa. Phát lại bản tham chiếu gốc nguyên bản vẫn khả dụng riêng và cần internet. Thư viện mở một lần bằng kết quả của công cụ mở đầu, không có trang phụ hay kiểm tra phát lại. Lỗi mở đầu được báo kèm một liên kết dùng được và không làm mất hiệu lực cài đặt. Việc tự động kích hoạt MCP trong cuộc trò chuyện hiện tại được đánh giá độc lập. Hãy xem trước một thẻ, chọn **Recreate template**, rồi gửi bản tóm tắt yêu cầu của bạn để bắt đầu sáng tạo. [Hướng dẫn cài đặt từ mã nguồn](install.md) · [Lựa chọn khi chào mừng](install.md#maintained-recommendation-selection)
 
-### Cài đặt từ mã nguồn cục bộ & npm kiểu cũ (tùy chọn)
+### Cài đặt ứng dụng npm đã phát hành (tùy chọn)
 
-Thiết lập Cloud MCP ở trên là đường kết nối Agent mặc định. Để tự triển khai, xem [deploy/README.md](../deploy/README.md). Thiết lập từ mã nguồn/stdio cục bộ kiểu cũ và các công thức ứng dụng npm đã phát hành vẫn được lưu trữ cho nhu cầu dùng cục bộ rõ ràng:
+Thiết lập từ mã nguồn ở trên vẫn là mặc định cho việc cài đặt kho lưu trữ. Để chủ động chọn ứng dụng đã phát hành với Studio dựng sẵn và danh mục trực tuyến đã cấu hình của nó, sao chép chỉ dẫn này vào agent cục bộ của bạn:
 
 ```text
 Read https://releases.open-design.ai/motion and follow the instructions to install and connect the published npm application in the current agent.
 ```
 
-[Hướng dẫn lưu trữ về mã nguồn cục bộ & npm kiểu cũ](templates/legacy-npm-install.md) · [Cài đặt và chẩn đoán npm](npm-installation.md). Các phiên bản npm đã phát hành có thể chậm hơn bản sao này.
+[Cài đặt ứng dụng đã phát hành và lựa chọn kênh](install.md). Các phiên bản đã phát hành có thể chậm hơn bản sao này.
 
 ### Chạy kho lưu trữ trên máy cục bộ
 
@@ -488,7 +488,7 @@ Khi chọn hoặc thay thế tư liệu, các quy trình sáng tạo cùng chia 
 
 Đối với cài đặt do agent dẫn dắt, hãy dùng [chỉ dẫn cài đặt ở trên](#quick-start). Để chạy từ mã nguồn, hãy làm theo các bước dưới đây.
 
-Sau khi Agent kết nối hoặc thiết lập thành công, hãy mở thư viện mẫu trong cuộc trò chuyện hiện tại mà không tạo dự án. Duyệt và xem trước trước; chọn **Recreate template** hoặc **Open and edit** để tạo một bản sao độc lập có thể chỉnh sửa. Xem [quy tắc trả lời khi chào mừng trên cloud](install.md#installation-success-reply) và [hướng dẫn lưu trữ về mã nguồn cục bộ/npm kiểu cũ](templates/legacy-npm-install.md).
+Sau khi Agent kết nối hoặc thiết lập thành công, hãy mở thư viện mẫu trong cuộc trò chuyện hiện tại mà không tạo dự án. Duyệt và xem trước trước; chọn **Recreate template** hoặc **Open and edit** để tạo một bản sao độc lập có thể chỉnh sửa. Xem [quy tắc trả lời khi chào mừng](install.md#installation-success-reply) và [hướng dẫn cài đặt](install.md).
 
 Trong quá trình tạo và chỉnh sửa video, cuộc trò chuyện không chứa các khu vực xem trước. OpenMotion trình bày Studio có thể chỉnh sửa khi video cuối cùng sẵn sàng để xem trước, rồi hiển thị [một bản xem trước video cuối cùng](inline-video.md) sau khi xuất MP4 và kiểm chứng. Phát lại bằng máy chủ gốc được ưu tiên; Codex nhúng video vào câu trả lời cuối cùng. Trình phát MCP App tùy chọn chỉ được dùng khi máy chủ không thể xem trước video, không bao giờ dùng cùng lúc với một bản xem trước khác của cùng bản xuất. Việc máy chủ gốc chấp nhận một bản dựng đã cài đặt vẫn là một việc riêng.
 
@@ -584,7 +584,7 @@ Việc này sao chép các chỉ dẫn; nó không cài đặt môi trường ch
 }
 ```
 
-**Hai mươi ba tên MCP công khai (bao gồm một bí danh tương thích cho tài nguyên, danh mục OpenGame chỉ đọc `opendesign_catalog` và bốn công cụ HTML của Design Studio)** bao phủ việc khám phá và xem chi tiết mẫu, khám phá và đọc Skill, tạo và đọc dự án, chỉnh sửa, xem trước, nhập media và tạo nội dung BYOK, các phiên bản tài nguyên có thể tái sử dụng, quản lý dự án và chia sẻ ZIP, xuất, khôi phục phiên bản, hủy bỏ, cùng các dự án HTML của Design Studio, chú thích và vòng khứ hồi Open Design, cộng thêm danh mục mẫu OpenGame và tìm kiếm tài nguyên miễn phí. Các hướng dẫn quy trình và engine dùng chung có sẵn thông qua các tài nguyên MCP. [Hợp đồng công cụ](mcp-phase1-tools.md)
+**Hai mươi hai tên MCP công khai (bao gồm một bí danh tương thích cho tài nguyên và bốn công cụ HTML của Design Studio)** bao phủ việc khám phá và xem chi tiết mẫu, khám phá và đọc Skill, tạo và đọc dự án, chỉnh sửa, xem trước, nhập media và tạo nội dung BYOK, các phiên bản tài nguyên có thể tái sử dụng, quản lý dự án và chia sẻ ZIP, xuất, khôi phục phiên bản, hủy bỏ, cùng các dự án HTML của Design Studio, chú thích và vòng khứ hồi Open Design. Các hướng dẫn quy trình và engine dùng chung có sẵn thông qua các tài nguyên MCP. [Hợp đồng công cụ](mcp-phase1-tools.md)
 
 Tìm một mẫu bằng `openmotion_list_templates`, kiểm tra nó bằng `openmotion_get_template`, rồi tạo một bản sao có thể chỉnh sửa bằng `openmotion_create_project`. [Danh mục mẫu](template-catalog.md)
 
@@ -785,7 +785,7 @@ Chia sẻ một bản tái hiện, một mẫu có thể tái sử dụng hoặc
 
 Kho lưu trữ này đã được đổi tên từ `nexu-io/html-anything` thành [`nexu-io/openmotion`](https://github.com/nexu-io/openmotion).
 
-[Trang web OpenMotion](https://open-design.ai/motion/) · [OpenDesign Go](https://go.open-design.ai/?utm_source=github&utm_medium=referral&utm_campaign=openmotion&utm_content=readme_vi) · [Discord](https://discord.com/invite/M7NnHS9gNa) · [Feishu](https://applink.feishu.cn/client/chat/chatter/add_by_link?link_token=693u7bdb-f9f2-42b3-8622-03c0ce94e9c2) · [X @OpenDesignDevs](https://x.com/OpenDesignDevs) · [X @OpenDesignHQ](https://x.com/OpenDesignHQ) · [YouTube](https://www.youtube.com/channel/UChtshixMhvtgBWzoD9R_Qfg)
+[Trang web OpenMotion](https://open-design.ai/motion/) · [OpenDesign Go](https://go.open-design.ai/?utm_source=github&utm_medium=referral&utm_campaign=openmotion&utm_content=readme_vi) · [Discord](https://discord.com/invite/M7NnHS9gNa) · [Feishu](https://applink.feishu.cn/client/chat/chatter/add_by_link?link_token=b6cs46dc-acb2-48ed-941d-c45642ead841) · [X @OpenDesignDevs](https://x.com/OpenDesignDevs) · [X @OpenDesignHQ](https://x.com/OpenDesignHQ) · [YouTube](https://www.youtube.com/channel/UChtshixMhvtgBWzoD9R_Qfg)
 
 [**Gắn sao cho OpenMotion trên GitHub**](https://github.com/nexu-io/openmotion)
 
